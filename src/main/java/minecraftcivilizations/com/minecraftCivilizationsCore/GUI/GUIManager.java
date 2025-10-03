@@ -1,7 +1,7 @@
 package minecraftcivilizations.com.minecraftCivilizationsCore.GUI;
 
 import lombok.Getter;
-import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs.GUI;
+import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI.GUI;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;

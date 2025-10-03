@@ -1,4 +1,4 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs;
+package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI;
 
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIItem.GUIItem;
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIPlaceOption;

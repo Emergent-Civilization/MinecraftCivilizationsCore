@@ -1,4 +1,4 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs;
+package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI;
 
 import lombok.Getter;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Component.ComponentUtils;

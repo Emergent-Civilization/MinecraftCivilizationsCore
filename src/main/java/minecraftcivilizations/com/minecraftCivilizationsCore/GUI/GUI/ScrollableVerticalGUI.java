@@ -1,13 +1,11 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs;
+package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI;
 
 import lombok.Getter;
 import lombok.Setter;
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIItem.GUIItem;
-import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIOptions;
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIPlaceOption;
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIPlacement;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Options.Pair;
-import minecraftcivilizations.com.minecraftCivilizationsCore.Util.ItemUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

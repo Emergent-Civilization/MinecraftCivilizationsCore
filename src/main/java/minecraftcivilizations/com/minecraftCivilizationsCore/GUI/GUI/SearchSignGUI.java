@@ -1,4 +1,4 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs;
+package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI;
 
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.events.PacketContainer;
