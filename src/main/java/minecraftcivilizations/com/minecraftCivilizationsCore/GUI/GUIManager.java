@@ -1,9 +1,8 @@
 package minecraftcivilizations.com.minecraftCivilizationsCore.GUI;
 
 import lombok.Getter;
-import minecraftcivilizations.com.minecraftCivilizationsCore.MinecraftCivilizationsCore;
+import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIs.GUI;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
@@ -26,7 +25,7 @@ public class GUIManager implements Listener {
             }
         }
         for (GUI gui : relevantGUIs) {
-            gui.click(event.getSlot());
+            gui.click(event.getSlot(), event.getClick());
         }
     }
 

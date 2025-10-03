@@ -19,14 +19,8 @@ public class RecipeListener implements Listener {
             NamespacedKey key = keyedRecipe.getKey();
 
             if (!player.hasDiscoveredRecipe(key)) {
-                MinecraftCivilizationsCore.logger.info("Player " + player.getName() + " has not discovered recipe " + key.toString());
-                event.getInventory().setResult(null); // Cancel the crafting result
+                event.getInventory().setResult(null);
             }
         }
     }
-
-//    @EventHandler
-//    public void onRecipeDiscover(PlayerRecipeDiscoverEvent event) {
-//        event.setCancelled(true); // Block from learning it
-//    }
 }

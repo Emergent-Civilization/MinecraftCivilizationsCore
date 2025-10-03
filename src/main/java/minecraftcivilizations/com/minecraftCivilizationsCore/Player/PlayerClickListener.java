@@ -15,6 +15,7 @@ public class PlayerClickListener implements Listener {
         Action action = event.getAction();
 
         CustomItem from = CustomItem.from(event.getPlayer().getInventory().getItemInMainHand());
+        if (from == null) return;
         for (CustomAbility ability : from.getAbilities()) {
             if (action.isLeftClick() && ability.getCastEvent() == AbilityCastEvent.LEFT_CLICK) {
                 ability.getAbilityFunction().accept(event.getPlayer());

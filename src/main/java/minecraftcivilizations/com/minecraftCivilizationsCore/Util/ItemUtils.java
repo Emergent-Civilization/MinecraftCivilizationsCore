@@ -1,6 +1,6 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.Item;
+package minecraftcivilizations.com.minecraftCivilizationsCore.Util;
 
-import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIItem;
+import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIItem.GUIItem;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -8,6 +8,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
@@ -21,12 +22,16 @@ public class ItemUtils {
 
     public static GUIItem makeItemGUIItem(ItemStack item, String name) {
         if(item == null || name == null || item.getItemMeta() == null) return null;
+        createItem(item, name);
+        return new GUIItem(item);
+    }
+
+    private static void createItem(ItemStack item, String name) {
         ItemMeta meta = item.getItemMeta();
         meta.displayName(Component.text(name).color(TextColor.fromHexString("#ffffff")).decoration(TextDecoration.ITALIC, false));
         meta.addItemFlags(ItemFlag.values());
         meta.lore(new ArrayList<>());
         item.setItemMeta(meta);
-        return new GUIItem(item, null);
     }
 
     public static GUIItem makeGUIItemOfType(Material material, String name) {
@@ -35,6 +40,20 @@ public class ItemUtils {
 
     public static GUIItem makeGUIItemOfType(Material material) {
         return makeItemGUIItem(new ItemStack(material), getFriendlyName(material));
+    }
+
+    public static ItemStack makeItem(@NotNull ItemStack item, @NotNull String name) {
+        if(item.getItemMeta() == null) return null;
+        createItem(item, name);
+        return item;
+    }
+
+    public static ItemStack makeItemOfType(Material material, String name) {
+        return makeItem(new ItemStack(material), name);
+    }
+
+    public static ItemStack makeItemOfType(Material material) {
+        return makeItem(new ItemStack(material), getFriendlyName(material));
     }
 
     public static String getFriendlyName(Material material) {
