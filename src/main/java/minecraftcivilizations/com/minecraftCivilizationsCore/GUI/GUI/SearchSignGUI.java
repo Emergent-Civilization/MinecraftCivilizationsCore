@@ -19,10 +19,10 @@ import static minecraftcivilizations.com.minecraftCivilizationsCore.ProtocolLib.
 public class SearchSignGUI {
     // Track players who have opened custom search signs
     private static final Set<UUID> playersWithActiveSearchSign = new HashSet<>();
-    private static final Map<UUID, Function<String, List<ItemStack>>> searchFunctionMap = new HashMap<>(0);
+    private static final Map<UUID, Function<String, Void>> searchFunctionMap = new HashMap<>(0);
 
 
-    public static void openSearch(Player player, Function<String, List<ItemStack>> searchFunction) {
+    public static void openSearch(Player player, Function<String, Void> searchFunction) {
         // Mark this player as having an active search sign
         playersWithActiveSearchSign.add(player.getUniqueId());
         searchFunctionMap.put(player.getUniqueId(), searchFunction);
@@ -61,11 +61,11 @@ public class SearchSignGUI {
         protocolManager.sendServerPacket(player, openSignPacket);
     }
 
-    public static Function<String, List<ItemStack>> getSearch(Player player) {
+    public static Function<String, Void> getSearch(Player player) {
         return searchFunctionMap.get(player.getUniqueId());
     }
 
-    public static Function<String, List<ItemStack>> getSearch(UUID uuid) {
+    public static Function<String, Void> getSearch(UUID uuid) {
         return searchFunctionMap.get(uuid);
     }
 

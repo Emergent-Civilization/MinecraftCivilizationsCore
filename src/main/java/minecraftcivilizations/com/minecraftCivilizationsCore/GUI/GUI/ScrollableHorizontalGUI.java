@@ -21,16 +21,16 @@ public class ScrollableHorizontalGUI extends GUI {
     @Setter
     private int scrollIndex = 0;
     @Getter
-    private final List<ItemStack> visibleItems = new ArrayList<>(0);
+    private final List<GUIItem> visibleItems = new ArrayList<>(0);
 
 
-    public ScrollableHorizontalGUI(Component title, int size, List<ItemStack> items, Map<GUIPlaceOption, GUIPlacement> placementOptions) {
+    public ScrollableHorizontalGUI(Component title, int size, List<GUIItem> items, Map<GUIPlaceOption, GUIPlacement> placementOptions) {
         super(title, size, placementOptions);
         visibleItems.addAll(items);
         overridePlacementOptions();
     }
 
-    public ScrollableHorizontalGUI(Component title, int size, List<ItemStack> items) {
+    public ScrollableHorizontalGUI(Component title, int size, List<GUIItem> items) {
         super(title, size, Map.of(GUIPlaceOption.SHOULD_PLACE_EXIT, GUIPlacement.of(true),
                 GUIPlaceOption.SHOULD_PLACE_NEXT, GUIPlacement.of(size - 1, true),
                 GUIPlaceOption.SHOULD_PLACE_BACK, GUIPlacement.of(size - 9, true),
@@ -42,7 +42,7 @@ public class ScrollableHorizontalGUI extends GUI {
 
     private void overridePlacementOptions() {
         placementOverride.put(GUIPlaceOption.SHOULD_PLACE_BACK, Pair.of(GUIPlacement.of(
-                                placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_EXIT) ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_BACK).slot() : getSize() - 9,
+                                placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_EXIT) && placementOptions.get(GUIPlaceOption.SHOULD_PLACE_EXIT).slot() != null ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_BACK).slot() : getSize() - 9,
                                 true),
                         new GUIItem(Material.ARROW, "Back")
                                 .addOnClick(() -> back((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
@@ -51,7 +51,7 @@ public class ScrollableHorizontalGUI extends GUI {
         );
 
         placementOverride.put(GUIPlaceOption.SHOULD_PLACE_NEXT, Pair.of(GUIPlacement.of(
-                                placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_NEXT) ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() : getSize() - 1,
+                                placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_NEXT) && placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() != null ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() : getSize() - 1,
                                 true),
                         new GUIItem(Material.ARROW, "Next")
                                 .addOnClick(() -> next((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
@@ -71,7 +71,7 @@ public class ScrollableHorizontalGUI extends GUI {
         for (int row = 0; row < 7; row++) {
             for (int column = 0; column < rows; column++) {
                 if (itemIndex + offset < visibleItems.size()) {
-                    this.getItems().put(row + 10 + (column * 9), new GUIItem(visibleItems.get(itemIndex + offset)));
+                    this.getItems().put(row + 10 + (column * 9), visibleItems.get(itemIndex + offset));
                 } else {
                     this.getItems().remove(row + 10 + (column * 9));
                 }
@@ -85,7 +85,7 @@ public class ScrollableHorizontalGUI extends GUI {
                 placementOverride.put(GUIPlaceOption.SHOULD_PLACE_BACK, Pair.of(GUIPlacement.of(false), null));
             } else {
                 placementOverride.put(GUIPlaceOption.SHOULD_PLACE_BACK, Pair.of(GUIPlacement.of(
-                                        placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_EXIT) ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_BACK).slot() : getSize() - 9,
+                                        placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_EXIT) && placementOptions.get(GUIPlaceOption.SHOULD_PLACE_EXIT).slot() != null ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_BACK).slot() : getSize() - 9,
                                         true),
                                 new GUIItem(Material.ARROW, "Back")
                                         .addOnClick(() -> back((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)
@@ -100,7 +100,7 @@ public class ScrollableHorizontalGUI extends GUI {
             placementOverride.put(GUIPlaceOption.SHOULD_PLACE_NEXT, Pair.of(GUIPlacement.of(false), null));
         } else {
             placementOverride.put(GUIPlaceOption.SHOULD_PLACE_NEXT, Pair.of(GUIPlacement.of(
-                                    placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_NEXT) ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() : getSize() - 1,
+                                    placementOptions.containsKey(GUIPlaceOption.SHOULD_PLACE_NEXT) && placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() != null ? placementOptions.get(GUIPlaceOption.SHOULD_PLACE_NEXT).slot() : getSize() - 1,
                                     true),
                             new GUIItem(Material.ARROW, "Next")
                                     .addOnClick(() -> next((Player) getInventory().getViewers().getFirst()), ClickType.UNKNOWN)

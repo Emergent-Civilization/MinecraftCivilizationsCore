@@ -21,6 +21,9 @@ public class CustomPlayer {
     @Getter
     @Setter
     private Map<NamespacedKey, Long> abilitiesCastHistory = new HashMap<>();
+    @Getter
+    @Setter
+    private PlayerOptions playerOptions = new PlayerOptions();
 
     public CustomPlayer(UUID uuid) {
         this.uuid = uuid;

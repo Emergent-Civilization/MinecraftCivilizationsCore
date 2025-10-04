@@ -17,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class PacketManager {
@@ -46,13 +47,8 @@ public class PacketManager {
                     BlockPosition blockPosition = new BlockPosition((int) player.getLocation().getX(), (int) player.getLocation().getY() - 2, (int) player.getLocation().getZ());
                     player.sendBlockChange(blockPosition.toLocation(player.getWorld()), player.getWorld().getBlockAt(blockPosition.getX(), blockPosition.getY(), blockPosition.getZ()).getBlockData());
 
-                    Function<String, List<ItemStack>> search = SearchSignGUI.getSearch(player);
-                    ListGUI openGUI = new ListGUI(Component.text("Search Results"), 54, search.apply(packetEvent.getPacket().getStringArrays().read(0)[0]));
-                    CustomPlayer customPlayer = MinecraftCivilizationsCore.getInstance().getCustomPlayerManager().getCustomPlayer(player.getUniqueId());
-                    openGUI.setParentGUI(MinecraftCivilizationsCore.getInstance().getGuiManager().findGUIById(customPlayer.getCurrentGUI()))
-                            .addOption(GUIPlaceOption.SHOULD_PLACE_BACK, true)
-                            .addOption(GUIPlaceOption.SHOULD_PLACE_SEARCH, false);
-                    openGUI.open(player);
+                    Function<String, Void> search = SearchSignGUI.getSearch(player);
+                    search.apply(packetEvent.getPacket().getStringArrays().read(0)[0]);
 
                     SearchSignGUI.removePlayer(player.getUniqueId());
                 });

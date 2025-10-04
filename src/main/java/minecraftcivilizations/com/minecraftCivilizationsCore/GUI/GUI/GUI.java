@@ -64,7 +64,7 @@ public abstract class GUI {
     }
 
     public void open(Player player) {
-        fillEmptySlots();
+        fillEmptySlots(player);
         placeOptions();
         inventory = Bukkit.createInventory(null, size, title);
         items.forEach((key, value) -> {
@@ -98,11 +98,15 @@ public abstract class GUI {
         }
     }
 
-    private void fillEmptySlots() {
+    private void fillEmptySlots(Player player) {
         if (!options.isShouldSetBackground()) return;
         for (int i = 0; i < size; i++) {
             if (!this.items.containsKey(i)) {
-                this.items.put(i, ItemUtils.makeGUIItemOfType(options.getBackgroundMaterial(), ""));
+                this.items.put(i, ItemUtils.makeGUIItemOfType(
+                        MinecraftCivilizationsCore.getInstance().getCustomPlayerManager().getCustomPlayer(
+                                player.getUniqueId()
+                        ).getPlayerOptions().getDefaultBackgroundMaterial(),
+                        ""));
             }
         }
     }

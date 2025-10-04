@@ -8,5 +8,4 @@ import org.bukkit.Material;
 @Setter
 public class GUIOptions {
     boolean shouldSetBackground = true;
-    Material backgroundMaterial = Material.LIGHT_GRAY_STAINED_GLASS_PANE;
 }
