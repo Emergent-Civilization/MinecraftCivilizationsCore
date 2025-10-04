@@ -71,10 +71,7 @@ public class CustomItem {
     public static CustomItem from(@NotNull ItemStack item) {
         CustomItem customItem = new CustomItem();
         customItem.setItem(item);
-        if (!isCustomItem(item)) {
-            customItem.initializeEditingOfPersistentDataContainer();
-            return customItem;
-        }
+        if (!isCustomItem(item)) return null;
         customItem.reloadItem();
         return customItem;
     }

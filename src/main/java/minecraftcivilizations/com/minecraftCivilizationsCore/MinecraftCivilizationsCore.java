@@ -4,7 +4,6 @@ import co.aikar.commands.PaperCommandManager;
 import lombok.Getter;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Commands.ReloadConfigExecutor;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Config.ConfigFile;
-import minecraftcivilizations.com.minecraftCivilizationsCore.Inventory.InventoryListener;
 import minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUIManager;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Options.Pair;
 import minecraftcivilizations.com.minecraftCivilizationsCore.Player.CustomPlayer;
@@ -23,8 +22,6 @@ public final class MinecraftCivilizationsCore extends JavaPlugin {
     private GUIManager guiManager;
     private CustomPlayerManager customPlayerManager;
 
-    // TODO: DataManager???
-
     @Override
     public void onEnable() {
         // Plugin startup logic
@@ -38,7 +35,6 @@ public final class MinecraftCivilizationsCore extends JavaPlugin {
         customPlayerManager = new CustomPlayerManager();
         getServer().getPluginManager().registerEvents(customPlayerManager, this);
 
-        getServer().getPluginManager().registerEvents(new InventoryListener(), this);
         getServer().getPluginManager().registerEvents(new RecipeListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerClickListener(), this);
 

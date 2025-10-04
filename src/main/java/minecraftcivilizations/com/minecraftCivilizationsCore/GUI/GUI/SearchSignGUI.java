@@ -1,4 +1,4 @@
-package minecraftcivilizations.com.minecraftCivilizationsCore.GUI;
+package minecraftcivilizations.com.minecraftCivilizationsCore.GUI.GUI;
 
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.events.PacketContainer;
@@ -7,31 +7,25 @@ import com.comphenix.protocol.wrappers.WrappedRegistrable;
 import com.comphenix.protocol.wrappers.nbt.NbtCompound;
 import com.comphenix.protocol.wrappers.nbt.NbtFactory;
 import com.comphenix.protocol.wrappers.nbt.NbtList;
-import minecraftcivilizations.com.minecraftCivilizationsCore.Component.ComponentUtils;
-import minecraftcivilizations.com.minecraftCivilizationsCore.MinecraftCivilizationsCore;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
+import java.util.function.Function;
 
 import static minecraftcivilizations.com.minecraftCivilizationsCore.ProtocolLib.PacketManager.protocolManager;
 
 public class SearchSignGUI {
     // Track players who have opened custom search signs
     private static final Set<UUID> playersWithActiveSearchSign = new HashSet<>();
+    private static final Map<UUID, Function<String, List<ItemStack>>> searchFunctionMap = new HashMap<>(0);
 
-    public static void openSearch(Player player) {
+
+    public static void openSearch(Player player, Function<String, List<ItemStack>> searchFunction) {
         // Mark this player as having an active search sign
         playersWithActiveSearchSign.add(player.getUniqueId());
+        searchFunctionMap.put(player.getUniqueId(), searchFunction);
 
         // Define a dummy block position (does not exist in the world)
         BlockPosition blockPosition = new BlockPosition((int) player.getLocation().getX(), (int) player.getLocation().getY() - 2, (int) player.getLocation().getZ());
@@ -40,10 +34,7 @@ public class SearchSignGUI {
 
         player.sendBlockChange(blockPosition.toLocation(player.getWorld()), Material.OAK_SIGN.createBlockData());
 
-        PacketContainer openSign = protocolManager.createPacket(PacketType.Play.Server.OPEN_SIGN_EDITOR);
         PacketContainer signData = protocolManager.createPacket(PacketType.Play.Server.TILE_ENTITY_DATA);
-
-        openSign.getBlockPositionModifier().write(0, blockPosition);
 
         NbtCompound signNBT = (NbtCompound) signData.getNbtModifier().read(0);
         NbtCompound frontText = NbtFactory.ofCompound("front_text");
@@ -68,6 +59,24 @@ public class SearchSignGUI {
 
         protocolManager.sendServerPacket(player, signData);
         protocolManager.sendServerPacket(player, openSignPacket);
+    }
+
+    public static Function<String, List<ItemStack>> getSearch(Player player) {
+        return searchFunctionMap.get(player.getUniqueId());
+    }
+
+    public static Function<String, List<ItemStack>> getSearch(UUID uuid) {
+        return searchFunctionMap.get(uuid);
+    }
+
+    public static void removePlayer(Player player) {
+        playersWithActiveSearchSign.remove(player.getUniqueId());
+        searchFunctionMap.remove(player.getUniqueId());
+    }
+
+    public static void removePlayer(UUID uuid) {
+        playersWithActiveSearchSign.remove(uuid);
+        searchFunctionMap.remove(uuid);
     }
 
     public static ArrayList<ItemStack> searchItems(String search) {
@@ -116,12 +125,5 @@ public class SearchSignGUI {
      */
     public static boolean hasActiveSearchSign(UUID playerUUID) {
         return playersWithActiveSearchSign.contains(playerUUID);
-    }
-
-    /**
-     * Remove a player from the active search sign tracking
-     */
-    public static void clearActiveSearchSign(UUID playerUUID) {
-        playersWithActiveSearchSign.remove(playerUUID);
     }
 }
